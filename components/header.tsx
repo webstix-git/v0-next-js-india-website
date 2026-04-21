@@ -23,19 +23,14 @@ export function Header() {
         <div className="flex lg:flex-1">
           <Link href="/" className="-m-1.5 p-1.5">
             <span className="sr-only">WDPL - Webstix Design Private Limited</span>
-            <div className="flex items-center gap-3">
-              <Image
-                src="https://wdpl.in/wp-content/uploads/2024/12/cropped-wdpl-favicon-100x100.png"
-                alt="WDPL Logo"
-                width={48}
-                height={48}
-                className="h-12 w-12"
-              />
-              <div className="hidden sm:block">
-                <p className="text-lg font-heading font-bold text-[#931921]">WDPL</p>
-                <p className="text-xs text-[#404040]">Webstix Design Pvt Ltd</p>
-              </div>
-            </div>
+            <Image
+              src="/wdpl-logo.svg"
+              alt="WDPL Logo"
+              width={180}
+              height={87}
+              className="h-14 w-auto"
+              priority
+            />
           </Link>
         </div>
 

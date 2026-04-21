@@ -21,24 +21,18 @@ const navigation = {
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-[#931921] text-white">
+    <footer className="border-t border-border bg-[#404040] text-white">
       <div className="container mx-auto px-4 py-12 lg:px-8">
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {/* Company Info */}
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <Image
-                src="https://wdpl.in/wp-content/uploads/2024/12/cropped-wdpl-favicon-100x100.png"
-                alt="WDPL Logo"
-                width={48}
-                height={48}
-                className="h-12 w-12 bg-white rounded-lg p-1"
-              />
-              <div>
-                <p className="text-lg font-heading font-bold text-white">WDPL</p>
-                <p className="text-xs text-white/80">Webstix Design Pvt Ltd</p>
-              </div>
-            </div>
+            <Image
+              src="/wdpl-logo.svg"
+              alt="WDPL Logo"
+              width={160}
+              height={77}
+              className="h-12 w-auto"
+            />
             <p className="text-sm text-white/80 leading-relaxed">
               A family-owned technology partner committed to innovation, growth, and creating exceptional digital experiences since 2000.
             </p>
