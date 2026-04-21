@@ -45,11 +45,11 @@ export function ServicesSection() {
     <section id="services" className="bg-muted/30 py-20 sm:py-28">
       <div className="container mx-auto px-4 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-medium text-primary">What We Do</p>
-          <h2 className="mt-2 text-balance text-3xl font-bold text-foreground sm:text-4xl">
+          <p className="text-sm font-medium text-[#931921]">What We Do</p>
+          <h2 className="mt-2 text-balance text-3xl font-heading font-bold sm:text-4xl">
             Comprehensive Digital Solutions
           </h2>
-          <p className="mt-4 text-pretty text-muted-foreground leading-relaxed">
+          <p className="mt-4 text-pretty text-[#404040] leading-relaxed">
             From custom web development to AI-powered solutions, we provide end-to-end 
             digital services that help your business thrive in the digital age.
           </p>
@@ -59,13 +59,13 @@ export function ServicesSection() {
           {services.map((service) => (
             <div
               key={service.title}
-              className="group rounded-2xl border border-border bg-card p-6 shadow-sm transition-all hover:border-primary/50 hover:shadow-md"
+              className="group rounded-2xl border border-border bg-card p-6 shadow-sm transition-all hover:border-[#931921]/50 hover:shadow-md"
             >
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 transition-colors group-hover:bg-primary/20">
-                <service.icon className="h-6 w-6 text-primary" />
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-[#931921]/10 transition-colors group-hover:bg-[#931921]/20">
+                <service.icon className="h-6 w-6 text-[#931921]" />
               </div>
-              <h3 className="text-lg font-semibold text-card-foreground">{service.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+              <h3 className="text-lg font-heading font-semibold">{service.title}</h3>
+              <p className="mt-2 text-sm text-[#404040] leading-relaxed">
                 {service.description}
               </p>
             </div>

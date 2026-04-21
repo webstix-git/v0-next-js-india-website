@@ -62,18 +62,18 @@ export function ContactForm() {
   if (isSubmitted) {
     return (
       <div className="flex flex-col items-center justify-center py-12 text-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-accent/10">
-          <CheckCircle2 className="h-8 w-8 text-accent" />
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#931921]/10">
+          <CheckCircle2 className="h-8 w-8 text-[#931921]" />
         </div>
-        <h3 className="mt-4 text-xl font-semibold text-card-foreground">
+        <h3 className="mt-4 text-xl font-heading font-semibold">
           Thank You!
         </h3>
-        <p className="mt-2 text-muted-foreground">
+        <p className="mt-2 text-[#404040]">
           Your message has been received. {"We'll"} get back to you within 24 hours.
         </p>
         <Button
           variant="outline"
-          className="mt-6"
+          className="mt-6 border-[#931921] text-[#931921] hover:bg-[#931921] hover:text-white"
           onClick={() => {
             setIsSubmitted(false)
             setFormData({
@@ -98,7 +98,7 @@ export function ContactForm() {
     <form onSubmit={handleSubmit} className="mt-6 space-y-6">
       <div className="grid gap-6 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="firstName">First Name *</Label>
+          <Label htmlFor="firstName" className="text-[#404040]">First Name *</Label>
           <Input
             id="firstName"
             name="firstName"
@@ -106,10 +106,11 @@ export function ContactForm() {
             required
             value={formData.firstName}
             onChange={handleChange}
+            className="focus-visible:ring-[#931921]"
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="lastName">Last Name *</Label>
+          <Label htmlFor="lastName" className="text-[#404040]">Last Name *</Label>
           <Input
             id="lastName"
             name="lastName"
@@ -117,13 +118,14 @@ export function ContactForm() {
             required
             value={formData.lastName}
             onChange={handleChange}
+            className="focus-visible:ring-[#931921]"
           />
         </div>
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="email">Email *</Label>
+          <Label htmlFor="email" className="text-[#404040]">Email *</Label>
           <Input
             id="email"
             name="email"
@@ -132,10 +134,11 @@ export function ContactForm() {
             required
             value={formData.email}
             onChange={handleChange}
+            className="focus-visible:ring-[#931921]"
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="phone">Phone Number</Label>
+          <Label htmlFor="phone" className="text-[#404040]">Phone Number</Label>
           <Input
             id="phone"
             name="phone"
@@ -143,24 +146,26 @@ export function ContactForm() {
             placeholder="+91 98765 43210"
             value={formData.phone}
             onChange={handleChange}
+            className="focus-visible:ring-[#931921]"
           />
         </div>
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="company">Company / Organization</Label>
+        <Label htmlFor="company" className="text-[#404040]">Company / Organization</Label>
         <Input
           id="company"
           name="company"
           placeholder="Your company name"
           value={formData.company}
           onChange={handleChange}
+          className="focus-visible:ring-[#931921]"
         />
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="service">Service Interested In *</Label>
+          <Label htmlFor="service" className="text-[#404040]">Service Interested In *</Label>
           <Select
             value={formData.service}
             onValueChange={(value) =>
@@ -168,7 +173,7 @@ export function ContactForm() {
             }
             required
           >
-            <SelectTrigger id="service">
+            <SelectTrigger id="service" className="focus:ring-[#931921]">
               <SelectValue placeholder="Select a service" />
             </SelectTrigger>
             <SelectContent>
@@ -181,14 +186,14 @@ export function ContactForm() {
           </Select>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="budget">Estimated Budget</Label>
+          <Label htmlFor="budget" className="text-[#404040]">Estimated Budget</Label>
           <Select
             value={formData.budget}
             onValueChange={(value) =>
               setFormData((prev) => ({ ...prev, budget: value }))
             }
           >
-            <SelectTrigger id="budget">
+            <SelectTrigger id="budget" className="focus:ring-[#931921]">
               <SelectValue placeholder="Select budget range" />
             </SelectTrigger>
             <SelectContent>
@@ -203,7 +208,7 @@ export function ContactForm() {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="message">Project Details *</Label>
+        <Label htmlFor="message" className="text-[#404040]">Project Details *</Label>
         <Textarea
           id="message"
           name="message"
@@ -212,10 +217,16 @@ export function ContactForm() {
           required
           value={formData.message}
           onChange={handleChange}
+          className="focus-visible:ring-[#931921]"
         />
       </div>
 
-      <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
+      <Button 
+        type="submit" 
+        size="lg" 
+        className="w-full bg-[#931921] hover:bg-[#7a141b] text-white" 
+        disabled={isSubmitting}
+      >
         {isSubmitting ? (
           <>
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -226,13 +237,13 @@ export function ContactForm() {
         )}
       </Button>
 
-      <p className="text-center text-xs text-muted-foreground">
+      <p className="text-center text-xs text-[#404040]">
         By submitting this form, you agree to our{" "}
-        <a href="#" className="underline hover:text-primary">
+        <a href="#" className="underline hover:text-[#931921]">
           Privacy Policy
         </a>{" "}
         and{" "}
-        <a href="#" className="underline hover:text-primary">
+        <a href="#" className="underline hover:text-[#931921]">
           Terms of Service
         </a>
         .

@@ -1,18 +1,19 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Poppins } from 'next/font/google'
+import { Raleway, Roboto } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const inter = Inter({ 
+const raleway = Raleway({ 
   subsets: ["latin"],
-  variable: '--font-inter',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-raleway',
   display: 'swap',
 })
 
-const poppins = Poppins({ 
+const roboto = Roboto({ 
   subsets: ["latin"],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-poppins',
+  weight: ['300', '400', '500', '700'],
+  variable: '--font-roboto',
   display: 'swap',
 })
 
@@ -70,7 +71,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0f172a' },
+    { media: '(prefers-color-scheme: dark)', color: '#1a1a1a' },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -82,7 +83,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${poppins.variable} bg-background`}>
+    <html lang="en" className={`${raleway.variable} ${roboto.variable} bg-background`}>
       <head>
         <link rel="canonical" href="https://wdpl.in" />
       </head>

@@ -46,11 +46,11 @@ export function TimelineSection() {
     <section className="py-20 sm:py-28">
       <div className="container mx-auto px-4 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-medium text-primary">Our Story</p>
-          <h2 className="mt-2 text-balance text-3xl font-bold text-foreground sm:text-4xl">
+          <p className="text-sm font-medium text-[#931921]">Our Story</p>
+          <h2 className="mt-2 text-balance text-3xl font-heading font-bold sm:text-4xl">
             25+ Years of Innovation
           </h2>
-          <p className="mt-4 text-pretty text-muted-foreground leading-relaxed">
+          <p className="mt-4 text-pretty text-[#404040] leading-relaxed">
             From our humble beginnings in 2000 to becoming a leading web development 
             partner, our journey has been defined by continuous learning and innovation.
           </p>
@@ -59,7 +59,7 @@ export function TimelineSection() {
         <div className="mx-auto mt-16 max-w-3xl">
           <div className="relative">
             {/* Timeline line */}
-            <div className="absolute left-4 top-0 h-full w-0.5 bg-border md:left-1/2 md:-translate-x-1/2" />
+            <div className="absolute left-4 top-0 h-full w-0.5 bg-[#931921]/20 md:left-1/2 md:-translate-x-1/2" />
 
             {/* Timeline items */}
             <div className="space-y-8">
@@ -71,7 +71,7 @@ export function TimelineSection() {
                   }`}
                 >
                   {/* Dot */}
-                  <div className="absolute left-4 z-10 flex h-8 w-8 items-center justify-center rounded-full border-4 border-background bg-primary md:left-1/2 md:-translate-x-1/2">
+                  <div className="absolute left-4 z-10 flex h-8 w-8 items-center justify-center rounded-full border-4 border-background bg-[#931921] md:left-1/2 md:-translate-x-1/2">
                     <span className="sr-only">{item.year}</span>
                   </div>
 
@@ -81,11 +81,11 @@ export function TimelineSection() {
                       index % 2 === 0 ? "md:mr-[calc(50%+2rem)]" : "md:ml-[calc(50%+2rem)]"
                     }`}
                   >
-                    <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                    <span className="inline-block rounded-full bg-[#931921]/10 px-3 py-1 text-xs font-semibold text-[#931921]">
                       {item.year}
                     </span>
-                    <h3 className="mt-2 font-semibold text-card-foreground">{item.title}</h3>
-                    <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
+                    <h3 className="mt-2 font-heading font-semibold">{item.title}</h3>
+                    <p className="mt-1 text-sm text-[#404040] leading-relaxed">
                       {item.description}
                     </p>
                   </div>

@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { useState } from "react"
 import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -18,17 +19,21 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <nav className="container mx-auto flex items-center justify-between px-4 py-4 lg:px-8">
+      <nav className="container mx-auto flex items-center justify-between px-4 py-3 lg:px-8">
         <div className="flex lg:flex-1">
           <Link href="/" className="-m-1.5 p-1.5">
             <span className="sr-only">WDPL - Webstix Design Private Limited</span>
-            <div className="flex items-center gap-2">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
-                <span className="text-xl font-bold text-primary-foreground">W</span>
-              </div>
+            <div className="flex items-center gap-3">
+              <Image
+                src="https://wdpl.in/wp-content/uploads/2024/12/cropped-wdpl-favicon-100x100.png"
+                alt="WDPL Logo"
+                width={48}
+                height={48}
+                className="h-12 w-12"
+              />
               <div className="hidden sm:block">
-                <p className="text-lg font-bold text-foreground">WDPL</p>
-                <p className="text-xs text-muted-foreground">Webstix Design Pvt Ltd</p>
+                <p className="text-lg font-heading font-bold text-[#931921]">WDPL</p>
+                <p className="text-xs text-[#404040]">Webstix Design Pvt Ltd</p>
               </div>
             </div>
           </Link>
@@ -50,7 +55,7 @@ export function Header() {
             <Link
               key={item.name}
               href={item.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+              className="text-sm font-medium text-[#404040] transition-colors hover:text-[#931921]"
             >
               {item.name}
             </Link>
@@ -58,7 +63,7 @@ export function Header() {
         </div>
 
         <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-          <Button asChild>
+          <Button asChild className="bg-[#931921] hover:bg-[#7a141b] text-white">
             <Link href="/contact">Get in Touch</Link>
           </Button>
         </div>
@@ -72,14 +77,14 @@ export function Header() {
               <Link
                 key={item.name}
                 href={item.href}
-                className="block rounded-lg px-3 py-2.5 text-base font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-primary"
+                className="block rounded-lg px-3 py-2.5 text-base font-medium text-[#404040] transition-colors hover:bg-muted hover:text-[#931921]"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {item.name}
               </Link>
             ))}
             <div className="pt-2">
-              <Button asChild className="w-full">
+              <Button asChild className="w-full bg-[#931921] hover:bg-[#7a141b] text-white">
                 <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
                   Get in Touch
                 </Link>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { ContactForm } from "@/components/contact/contact-form"
@@ -45,15 +46,21 @@ export default function ContactPage() {
       <main>
         {/* Hero Section */}
         <section className="relative overflow-hidden bg-muted/30 py-20 sm:py-28">
-          <div className="absolute inset-0 -z-10 overflow-hidden">
-            <div className="absolute left-[50%] top-0 h-[400px] w-[400px] -translate-x-1/2 rounded-full bg-primary/5 blur-3xl" />
+          <div className="absolute inset-0 -z-10">
+            <Image
+              src="https://wdpl.in/wp-content/uploads/2024/12/3d-rendering-business-meeting-working-room-office-building.jpg"
+              alt="Contact WDPL"
+              fill
+              className="object-cover opacity-10"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-muted/50 to-background" />
           </div>
           <div className="container mx-auto px-4 lg:px-8">
             <div className="mx-auto max-w-3xl text-center">
-              <h1 className="text-balance text-4xl font-bold text-foreground sm:text-5xl">
+              <h1 className="text-balance text-4xl font-heading font-bold sm:text-5xl">
                 Get in Touch
               </h1>
-              <p className="mt-6 text-pretty text-lg text-muted-foreground leading-relaxed">
+              <p className="mt-6 text-pretty text-lg text-[#404040] leading-relaxed">
                 {"We'd"} love to hear from you. Whether you have a question about our services, 
                 pricing, or anything else, our team is ready to answer all your questions.
               </p>
@@ -68,23 +75,23 @@ export default function ContactPage() {
               <div className="grid gap-12 lg:grid-cols-5">
                 {/* Contact Info */}
                 <div className="lg:col-span-2">
-                  <h2 className="text-2xl font-bold text-foreground">Contact Information</h2>
-                  <p className="mt-4 text-muted-foreground leading-relaxed">
+                  <h2 className="text-2xl font-heading font-bold">Contact Information</h2>
+                  <p className="mt-4 text-[#404040] leading-relaxed">
                     Reach out to us through any of the following channels. {"We'll"} get back to you as soon as possible.
                   </p>
 
                   <div className="mt-8 space-y-6">
                     {contactInfo.map((item) => (
                       <div key={item.title} className="flex gap-4">
-                        <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                          <item.icon className="h-5 w-5 text-primary" />
+                        <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-[#931921]/10">
+                          <item.icon className="h-5 w-5 text-[#931921]" />
                         </div>
                         <div>
-                          <h3 className="font-semibold text-foreground">{item.title}</h3>
+                          <h3 className="font-heading font-semibold">{item.title}</h3>
                           {item.details.map((detail, index) => (
-                            <p key={index} className="text-sm text-muted-foreground">
+                            <p key={index} className="text-sm text-[#404040]">
                               {item.href && index === 0 ? (
-                                <a href={item.href} className="hover:text-primary transition-colors">
+                                <a href={item.href} className="hover:text-[#931921] transition-colors">
                                   {detail}
                                 </a>
                               ) : (
@@ -99,11 +106,11 @@ export default function ContactPage() {
 
                   {/* Social Links */}
                   <div className="mt-10">
-                    <h3 className="font-semibold text-foreground">Follow Us</h3>
+                    <h3 className="font-heading font-semibold">Follow Us</h3>
                     <div className="mt-4 flex gap-3">
                       <a
                         href="#"
-                        className="flex h-10 w-10 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+                        className="flex h-10 w-10 items-center justify-center rounded-full bg-muted text-[#404040] transition-colors hover:bg-[#931921] hover:text-white"
                         aria-label="LinkedIn"
                       >
                         <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
@@ -112,7 +119,7 @@ export default function ContactPage() {
                       </a>
                       <a
                         href="#"
-                        className="flex h-10 w-10 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+                        className="flex h-10 w-10 items-center justify-center rounded-full bg-muted text-[#404040] transition-colors hover:bg-[#931921] hover:text-white"
                         aria-label="Twitter"
                       >
                         <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
@@ -121,7 +128,7 @@ export default function ContactPage() {
                       </a>
                       <a
                         href="#"
-                        className="flex h-10 w-10 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+                        className="flex h-10 w-10 items-center justify-center rounded-full bg-muted text-[#404040] transition-colors hover:bg-[#931921] hover:text-white"
                         aria-label="Facebook"
                       >
                         <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
@@ -135,8 +142,8 @@ export default function ContactPage() {
                 {/* Contact Form */}
                 <div className="lg:col-span-3">
                   <div className="rounded-2xl border border-border bg-card p-8 shadow-sm">
-                    <h2 className="text-2xl font-bold text-card-foreground">Send us a Message</h2>
-                    <p className="mt-2 text-sm text-muted-foreground">
+                    <h2 className="text-2xl font-heading font-bold">Send us a Message</h2>
+                    <p className="mt-2 text-sm text-[#404040]">
                       Fill out the form below and {"we'll"} get back to you within 24 hours.
                     </p>
                     <ContactForm />
@@ -151,11 +158,17 @@ export default function ContactPage() {
         <section className="bg-muted/30 py-20">
           <div className="container mx-auto px-4 lg:px-8">
             <div className="mx-auto max-w-6xl">
-              <div className="aspect-[21/9] rounded-2xl bg-muted flex items-center justify-center border border-border">
-                <div className="text-center">
-                  <MapPin className="h-12 w-12 text-muted-foreground/50 mx-auto" />
-                  <p className="mt-4 text-muted-foreground">Interactive map coming soon</p>
-                  <p className="text-sm text-muted-foreground/70">Tamil Nadu, India</p>
+              <div className="aspect-[21/9] rounded-2xl bg-muted flex items-center justify-center border border-border overflow-hidden relative">
+                <Image
+                  src="https://wdpl.in/wp-content/uploads/2024/12/3d-rendering-business-meeting-working-room-office-building.jpg"
+                  alt="WDPL Location"
+                  fill
+                  className="object-cover opacity-30"
+                />
+                <div className="relative text-center z-10">
+                  <MapPin className="h-12 w-12 text-[#931921] mx-auto" />
+                  <p className="mt-4 font-heading font-semibold text-lg">Our Office</p>
+                  <p className="text-sm text-[#404040]">Tamil Nadu, India</p>
                 </div>
               </div>
             </div>

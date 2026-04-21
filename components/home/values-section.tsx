@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { Heart, Lightbulb, Star, Shield } from "lucide-react"
 
 const values = [
@@ -28,11 +29,11 @@ export function ValuesSection() {
     <section className="bg-muted/30 py-20 sm:py-28">
       <div className="container mx-auto px-4 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-medium text-primary">Our Values</p>
-          <h2 className="mt-2 text-balance text-3xl font-bold text-foreground sm:text-4xl">
+          <p className="text-sm font-medium text-[#931921]">Our Values</p>
+          <h2 className="mt-2 text-balance text-3xl font-heading font-bold sm:text-4xl">
             What Drives Us
           </h2>
-          <p className="mt-4 text-pretty text-muted-foreground leading-relaxed">
+          <p className="mt-4 text-pretty text-[#404040] leading-relaxed">
             Our core values shape everything we do, from how we work with clients 
             to how we support our team members.
           </p>
@@ -44,12 +45,12 @@ export function ValuesSection() {
               key={value.title}
               className="flex gap-4 rounded-2xl border border-border bg-card p-6 shadow-sm"
             >
-              <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                <value.icon className="h-6 w-6 text-primary" />
+              <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-[#931921]/10">
+                <value.icon className="h-6 w-6 text-[#931921]" />
               </div>
               <div>
-                <h3 className="font-semibold text-card-foreground">{value.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
+                <h3 className="font-heading font-semibold">{value.title}</h3>
+                <p className="mt-1 text-sm text-[#404040] leading-relaxed">
                   {value.description}
                 </p>
               </div>
@@ -57,16 +58,28 @@ export function ValuesSection() {
           ))}
         </div>
 
-        {/* Global Partnership */}
-        <div className="mx-auto mt-16 max-w-3xl rounded-2xl border border-primary/20 bg-primary/5 p-8 text-center">
-          <h3 className="text-xl font-semibold text-foreground">
-            Global Reach, Local Values
-          </h3>
-          <p className="mt-3 text-muted-foreground leading-relaxed">
-            Proudly partnered with US Mid-West Family Company, we combine international 
-            standards with Indian warmth and hospitality. This collaboration brings global 
-            opportunities while maintaining our core values of trust, respect, and family-first culture.
-          </p>
+        {/* Global Partnership with image */}
+        <div className="mx-auto mt-16 max-w-4xl overflow-hidden rounded-2xl border border-[#931921]/20 bg-[#931921]/5">
+          <div className="grid md:grid-cols-2">
+            <div className="relative aspect-video md:aspect-auto">
+              <Image
+                src="https://wdpl.in/wp-content/uploads/2024/12/3d-rendering-business-meeting-working-room-office-building.jpg"
+                alt="Global Partnership"
+                fill
+                className="object-cover"
+              />
+            </div>
+            <div className="p-8 flex flex-col justify-center">
+              <h3 className="text-xl font-heading font-semibold">
+                Global Reach, Local Values
+              </h3>
+              <p className="mt-3 text-[#404040] leading-relaxed">
+                Proudly partnered with US Mid-West Family Company, we combine international 
+                standards with Indian warmth and hospitality. This collaboration brings global 
+                opportunities while maintaining our core values of trust, respect, and family-first culture.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
